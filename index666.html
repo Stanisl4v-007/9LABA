@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №9</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #eee;
+            margin: 5px 0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            cursor: pointer;
+        }
+        #addBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>(ЛАБА №9)</h2>
+    <h2> Студент: Надер Станислав Юрьевич | 3 курс (ИС23-01)</h2> 
+
+    <input type="text" id="taskInput" placeholder="Введите задачу...">
+    <button id="addBtn">Добавить</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        
+        let input = document.querySelector('#taskInput');
+        let addBtn = document.querySelector('#addBtn');
+        let list = document.querySelector('#taskList');
+
+        addBtn.addEventListener('click', function() {
+
+            let text = input.value;
+
+            if (text.trim() === "") {
+                alert("Поле не может быть пустым!");
+                return; 
+            }
+
+            let li = document.createElement("li");
+
+            li.textContent = text;
+
+            let btn = document.createElement("button");
+            btn.textContent = "Удалить";
+            btn.classList.add('delete-btn'); 
+            btn.addEventListener("click", function() {
+                
+                li.remove();
+            });
+
+            li.appendChild(btn);
+
+            list.appendChild(li);
+
+            input.value = "";
+        });
+    </script>
+
+</body>
+</html>
